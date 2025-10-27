@@ -1,0 +1,281 @@
+﻿/* ====== БАЗОВОЕ ОФОРМЛЕНИЕ СЕТКИ ====== */
+
+#news-app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+.news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+    .news-filters select,
+    .news-filters input,
+    .news-filters button {
+        height: 40px;
+    }
+
+/* Адаптивная сетка карточек */
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+/* На очень узких экранах — одна колонка, чуть шире — две */
+@media (max-width: 360px) {
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 361px) and (max-width: 640px) {
+    .news-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ====== КАРТОЧКА НОВОСТИ ====== */
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 14px;
+    overflow: hidden;
+    min-height: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+/* Ховер-эффект для десктопа */
+@media (hover: hover) and (pointer: fine) {
+    .news-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+        border-color: rgba(0,0,0,0.08);
+    }
+}
+
+/* ====== ИЗОБРАЖЕНИЕ — КВАДРАТНОЕ ====== */
+
+/* Делаем превью квадрата: ширина 100%, высота = ширине */
+.news-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* главный «квадратный» флаг */
+    object-fit: cover; /* заполнить без искажений */
+    display: block;
+    background: #f3f4f6; /* фоновый плейсхолдер */
+}
+
+/* Если нет картинки и подставлена /images/no-image.png, пусть не «ломает» сетку */
+.no-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    color: #6b7280;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+}
+
+/* ====== ТЕКСТОВЫЙ БЛОК ====== */
+
+.news-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #111827;
+    margin: 12px 12px 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* не более 2 строк */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.news-card p {
+    font-size: 14px;
+    line-height: 1.35;
+    color: #374151;
+    margin: 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* ограничим описание, чтобы сетка была ровной */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ====== МЕТА И ДЕЙСТВИЯ ====== */
+
+.news-meta {
+    margin: 10px 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.news-source {
+    font-size: 12px;
+    color: #6b7280;
+    margin-right: 8px;
+}
+
+.news-date {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-left: 4px;
+}
+
+.favorite-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+    .favorite-btn:hover {
+        background: #f9fafb;
+        border-color: rgba(0,0,0,0.16);
+    }
+
+    .favorite-btn.active {
+        background: #fff7ed; /* лёгкий акцент */
+        border-color: #fdba74;
+    }
+
+/* Кнопки действий */
+.news-actions {
+    margin: 12px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: #ffffff;
+    color: #111827;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+    .btn:hover {
+        background: #f9fafb;
+        border-color: rgba(0,0,0,0.16);
+    }
+
+    .btn.btn-link {
+        border: 1px solid transparent;
+        padding-left: 0;
+        padding-right: 0;
+        background: transparent;
+        color: #2563eb;
+    }
+
+        .btn.btn-link:hover {
+            color: #1d4ed8;
+        }
+
+/* ====== СООБЩЕНИЯ И ЛОАДЕР ====== */
+
+.loading {
+    width: 100%;
+    padding: 24px 14px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ====== АДАПТАЦИЯ ПОД ТЁМНУЮ ТЕМУ ====== */
+
+@media (prefers-color-scheme: dark) {
+    #news-app {
+        color: #e5e7eb;
+    }
+
+    .news-card {
+        background: #111827;
+        border-color: rgba(255,255,255,0.08);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+        .news-card h3 {
+            color: #f3f4f6;
+        }
+
+        .news-card p {
+            color: #cbd5e1;
+        }
+
+    .news-source {
+        color: #9ca3af;
+    }
+
+    .news-date {
+        color: #6b7280;
+    }
+
+    .btn {
+        background: #0f172a;
+        border-color: rgba(255,255,255,0.08);
+        color: #e5e7eb;
+    }
+
+        .btn:hover {
+            background: #111827;
+            border-color: rgba(255,255,255,0.14);
+        }
+
+        .btn.btn-link {
+            background: transparent;
+            color: #60a5fa;
+        }
+
+            .btn.btn-link:hover {
+                color: #93c5fd;
+            }
+
+    .favorite-btn {
+        background: #0f172a;
+        border-color: rgba(255,255,255,0.12);
+        color: #fef3c7;
+    }
+
+        .favorite-btn:hover {
+            background: #111827;
+            border-color: rgba(255,255,255,0.18);
+        }
+
+        .favorite-btn.active {
+            background: #1f2937;
+            border-color: #f59e0b;
+        }
+
+    .no-image {
+        background: linear-gradient(135deg, #0f172a, #111827);
+        color: #9ca3af;
+    }
+}
